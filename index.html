@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soares & Tricheis Advogados</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos para a seção hero */
+        .hero {
+            position: relative;
+            height: 80vh;
+            background-image: url('imagem.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .mascara-container {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.8) 50%, rgba(0,0,0,0) 100%);
+            display: flex !important;
+            align-items: flex-start !important;
+            padding-left: 40px;
+            padding-top: 15vh !important;
+        }
+
+        .frase-content {
+            max-width: 500px;
+            padding: 40px 40px 40px 0;
+            text-align: left;
+            margin-top: 0;
+            transform: translateY(0) !important;
+        }
+
+        .frase-direito {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        .destaque-ouro {
+            color: #d4af37;
+            font-weight: 800;
+        }
+
+        .autor-frase {
+            font-size: 1.2rem;
+            color: #d4af37;
+            font-style: italic;
+            border-left: 3px solid #d4af37;
+            padding-left: 15px;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: #d4af37;
+            color: #0a0a0a;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .cta-button:hover {
+            background-color: #b8941f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Nova seção de endereço */
+        .endereco-section {
+            background-color: #0a0a0a;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 2px solid #d4af37;
+        }
+
+        .endereco-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .endereco-titulo {
+            font-size: 1.8rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .endereco-info {
+            font-size: 1.2rem;
+            color: white;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .endereco-detalhes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .endereco-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+
+        .endereco-item i {
+            color: #d4af37;
+            font-size: 1.2rem;
+        }
+
+        .mapa-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border: 1px solid #d4af37;
+            border-radius: 4px;
+        }
+
+        .mapa-link:hover {
+            background-color: #d4af37;
+            color: #0a0a0a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Versão alternativa - com transform */
+        .mascara-container-alt {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.8) 50%, rgba(0,0,0,0) 100%);
+            display: flex;
+            align-items: flex-start;
+            padding-left: 40px;
+        }
+
+        .frase-content-alt {
+            max-width: 500px;
+            padding: 40px 40px 40px 0;
+            text-align: left;
+            margin-top: 15vh; /* Use margin-top em vez de padding-top no container */
+        }
+
+        /* Responsividade */
+        @media (max-width: 1024px) {
+            .mascara-container {
+                width: 55%;
+                padding-left: 30px;
+                padding-top: 12vh !important;
+            }
+
+            .frase-content {
+                padding: 30px 30px 30px 0;
+            }
+
+            .frase-direito {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 70vh;
+            }
+
+            .mascara-container {
+                width: 100%;
+                background: rgba(10,10,10,0.92);
+                justify-content: center;
+                padding-left: 0;
+                padding-top: 10vh !important;
+                align-items: flex-start !important;
+            }
+
+            .frase-content {
+                text-align: center;
+                padding: 30px 20px;
+                max-width: 90%;
+            }
+
+            .frase-direito {
+                font-size: 1.8rem;
+            }
+
+            .autor-frase {
+                border-left: none;
+                padding-left: 0;
+                border-top: 2px solid #d4af37;
+                padding-top: 10px;
+                display: inline-block;
+            }
+
+            .endereco-titulo {
+                font-size: 1.5rem;
+            }
+
+            .endereco-info {
+                font-size: 1.1rem;
+            }
+
+            .endereco-detalhes {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                height: 60vh;
+            }
+
+            .mascara-container {
+                padding-top: 8vh !important;
+            }
+
+            .frase-direito {
+                font-size: 1.5rem;
+            }
+
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+
+            .autor-frase {
+                font-size: 1rem;
+            }
+
+            .endereco-section {
+                padding: 30px 15px;
+            }
+
+            .endereco-titulo {
+                font-size: 1.3rem;
+            }
+
+            .endereco-info {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topo">
+        <div class="logo">
+            <img src="logo.png" alt="Logo Soares & Tricheis Advogados">
+        </div>
+
+        <button id="menu-toggle" aria-label="Abrir Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="menu" id="main-menu">
+            <a href="index.html">Home</a>
+            <a href="paginas/quem-somos.html">Quem Somos</a>
+            <a href="paginas/profissionais.html">Profissionais</a>
+            <a href="paginas/fale-conosco.html">Fale Conosco</a>
+             <a href="paginas/noticias.html">Artigos e Noticias</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="mascara-container">
+            <div class="frase-content">
+                <h1 class="frase-direito">
+                    "Teu dever é lutar pelo <span class="destaque-ouro">Direito</span>,
+                    mas se um dia encontrares o Direito em conflito com a <span class="destaque-ouro">justiça</span>,
+                    luta pela <span class="destaque-ouro">justiça</span>"
+                </h1>
+                <p class="autor-frase">- Eduardo Juan Couture</p>
+                <a href="paginas/fale-conosco.html" class="cta-button">Fale Conosco</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nova seção de endereço -->
+    <section class="endereco-section">
+        <div class="endereco-container">
+            <h2 class="endereco-titulo">Nossa Localização</h2>
+            <p class="endereco-info">
+                Edifício Titanium Trade Center<br>
+                Rua Araranguá, n. 35, sala 605<br>
+                Centro, Criciúma - SC<br>
+                88801-600
+            </p>
+            <div class="endereco-detalhes">
+                <div class="endereco-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Centro de Criciúma</span>
+                </div>
+                <div class="endereco-item">
+                    <i class="fas fa-building"></i>
+                    <span>Edifício Comercial</span>
+                </div>
+                <div class="endereco-item">
+                    <i class="fas fa-parking"></i>
+                    <span>Estacionamento Próximo</span>
+                </div>
+            </div>
+            <!-- Link corrigido para abrir o Google Maps -->
+            <a href="https://maps.google.com/?q=Titanium+Trade+Center+Rua+Araranguá+35+sala+605+Criciúma+SC+88801-600"
+               class="mapa-link"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fas fa-map-marked-alt"></i>
+                Ver no mapa
+            </a>
+        </div>
+    </section>
+
+    <footer class="rodape">
+        <p>Nosso site utiliza cookies para melhorar a navegação.
+            <a href="paginas/politica-privacidade.html">Política de Privacidade</a> |
+            <a href="paginas/politica-cookies.html">Política de Cookies</a>
+        </p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleButton = document.getElementById('menu-toggle');
+            const navMenu = document.getElementById('main-menu');
+
+            if (toggleButton && navMenu) {
+                toggleButton.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+
+                    // Altera o ícone de hambúrguer para fechar (X) e vice-versa
+                    const icon = toggleButton.querySelector('i');
+                    if (navMenu.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            }
+
+            // Limpar cache de estilos (opcional)
+            console.log('Estilos carregados - texto posicionado mais para baixo');
+        });
+    </script>
+</body>
+</html>

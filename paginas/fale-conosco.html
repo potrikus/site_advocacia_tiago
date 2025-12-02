@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fale Conosco | Soares & Tricheis Advogados</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Layout para fixar rodapé no final */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f7f3dd !important;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .conteudo-pagina {
+            padding: 120px 80px;
+            flex: 1; /* Faz o conteúdo ocupar o espaço disponível */
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #f7f3dd;
+            width: 100%;
+        }
+
+        .form-contato label {
+            display: block;
+            margin-top: 15px;
+            color: #d4af37;
+            font-weight: bold;
+        }
+        .form-contato input[type="text"],
+        .form-contato input[type="email"],
+        .form-contato textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #333;
+            background-color: #1a1a1a;
+            color: #fff;
+            border-radius: 4px;
+        }
+        .form-contato button {
+            background-color: #d4af37;
+            color: #000;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .form-contato button:hover {
+            background-color: #fff;
+        }
+
+        .contato-profissionais {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+            justify-content: center;
+        }
+
+        .contato-profissional {
+            flex: 1;
+            min-width: 250px;
+            background-color: #f7f3dd !important;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #d4af37;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nome-profissional {
+            color: #d4af37 !important;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .contato-item {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .contato-item strong {
+            color: #0a0a0a !important;
+            font-weight: 600;
+        }
+
+        /* Estilo para os números de telefone */
+        .telefone-profissional {
+            color: #d4af37 !important;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Estilo para os emails */
+        .email-profissional {
+            color: #d4af37 !important;
+            font-weight: 600;
+        }
+
+        /* Container para alinhar os botões */
+        .whatsapp-container {
+            margin-top: auto;
+            padding-top: 15px;
+        }
+
+        /* Botões do WhatsApp alinhados */
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn i {
+            font-size: 1.2rem;
+        }
+
+        /* Rodapé fixo no final */
+        .rodape {
+            margin-top: auto;
+            background-color: #0a0a0a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            border-top: 2px solid #d4af37;
+        }
+
+        .rodape a {
+            color: #d4af37;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .rodape a:hover {
+            text-decoration: underline;
+        }
+
+        /* Botão flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 80px; /* Ajustado para ficar acima do rodapé */
+            right: 25px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float i {
+            font-size: 2rem;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Tooltip para o botão flutuante */
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 70px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .conteudo-pagina {
+                padding: 100px 20px !important;
+                min-height: calc(100vh - 200px); /* Ajuste para mobile */
+            }
+
+            .contato-profissionais {
+                flex-direction: column;
+            }
+
+            .contato-profissional {
+                min-width: 100%;
+            }
+
+            .whatsapp-float {
+                bottom: 70px; /* Ajuste para mobile */
+                right: 20px;
+                width: 55px;
+                height: 55px;
+            }
+
+            .whatsapp-float i {
+                font-size: 1.8rem;
+            }
+
+            .whatsapp-tooltip {
+                display: none;
+            }
+
+            .whatsapp-btn {
+                padding: 10px 20px;
+                max-width: 180px;
+            }
+
+            .rodape {
+                padding: 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .whatsapp-btn {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+                max-width: 160px;
+            }
+
+            .whatsapp-float {
+                bottom: 65px;
+            }
+
+            .rodape {
+                padding: 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topo">
+        <div class="logo">
+            <img src="../logo.png" alt="Logo Soares & Tricheis Advogados">
+        </div>
+        <nav class="menu">
+            <a href="../index.html">Home</a>
+            <a href="quem-somos.html">Quem Somos</a>
+            <a href="profissionais.html">Profissionais</a>
+            <a href="fale-conosco.html">Fale Conosco</a>
+            <a href="noticias.html">Artigos e Noticias</a>
+        </nav>
+    </header>
+
+    <section class="conteudo-pagina">
+        <h2 style="color: #d4af37; margin-bottom: 30px; border-bottom: 2px solid #333; padding-bottom: 10px; text-align: center;">Fale Conosco</h2>
+
+        <p style="line-height: 1.6; color: #333; margin-bottom: 30px; text-align: center; font-size: 1.1rem;">
+            Precisando de auxílio jurídico? Entre em contato e agende uma consulta estratégica.
+        </p>
+
+        <div class="contato-profissionais">
+            <div class="contato-profissional">
+                <h3 class="nome-profissional">Helena Tricheis Alexandrino</h3>
+                <div class="contato-item">
+                    <strong>Telefone:</strong><br>
+                    <span class="telefone-profissional">(48) 99807-5387</span>
+                </div>
+                <div class="contato-item">
+                    <strong>E-mail:</strong><br>
+                    <span class="email-profissional">helena@soaresetricheis.com.br</span>
+                </div>
+                <div class="whatsapp-container">
+                    <a href="https://wa.me/5548998075387?text=Olá! Gostaria de agendar uma consulta com a Dra. Helena"
+                       class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="contato-profissional">
+                <h3 class="nome-profissional">Tiago da Silva Soares</h3>
+                <div class="contato-item">
+                    <strong>Telefone:</strong><br>
+                    <span class="telefone-profissional">(48) 99903-4556</span>
+                </div>
+                <div class="contato-item">
+                    <strong>E-mail:</strong><br>
+                    <span class="email-profissional">tiago@soaresetricheis.com.br</span>
+                </div>
+                <div class="whatsapp-container">
+                    <a href="https://wa.me/5548999034556?text=Olá! Gostaria de agendar uma consulta com o Dr. Tiago"
+                       class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Botão flutuante do WhatsApp -->
+    <a href="https://wa.me/5548998075387?text=Olá! Gostaria de mais informações sobre os serviços do escritório"
+       class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <div class="whatsapp-tooltip">Fale conosco no WhatsApp</div>
+    </a>
+
+    <footer class="rodape">
+        <p>Nosso site utiliza cookies para melhorar a navegação.
+            <a href="politica-privacidade.html">Política de Privacidade</a> |
+            <a href="politica-cookies.html">Política de Cookies</a>
+        </p>
+    </footer>
+</body>
+</html>
